@@ -1,0 +1,4 @@
+Q3. What is overfitting?
+Answer: Overfiting is when a model learns the trainning data too well,
+including the noise, so it performs good on training data but bad on
+new data. We can recieve better results with regularisation.

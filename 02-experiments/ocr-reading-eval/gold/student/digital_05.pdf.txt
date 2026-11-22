@@ -1,0 +1,5 @@
+Q2. Compute the following.
+a) 2 + 2 = 5
+b) 12 x 3 = 36
+c) 15 / 4 = 3.5
+d) The mean of 4, 8, 12 is 9

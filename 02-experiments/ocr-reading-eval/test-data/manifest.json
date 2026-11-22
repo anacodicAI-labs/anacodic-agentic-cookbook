@@ -1,0 +1,78 @@
+{
+  "typed": [
+    {
+      "file": "typed_01.txt",
+      "kind": "text"
+    },
+    {
+      "file": "typed_02.py",
+      "kind": "code"
+    },
+    {
+      "file": "typed_03.docx",
+      "kind": "word"
+    },
+    {
+      "file": "typed_04.ipynb",
+      "kind": "notebook"
+    },
+    {
+      "file": "digital_05.pdf",
+      "kind": "digital_pdf"
+    }
+  ],
+  "printed_scans": [
+    {
+      "file": "scan_06_bagging.jpg",
+      "kind": "printed_scan"
+    },
+    {
+      "file": "scan_07_arithmetic_mistakes.jpg",
+      "kind": "printed_scan"
+    },
+    {
+      "file": "scan_08_code_bug.jpg",
+      "kind": "printed_scan"
+    },
+    {
+      "file": "scanned_09.pdf",
+      "kind": "scanned_pdf"
+    }
+  ],
+  "synthetic_script": [
+    {
+      "file": "handwriting/synthetic_script_arithmetic_mistakes.jpg",
+      "kind": "synthetic_script"
+    },
+    {
+      "file": "handwriting/synthetic_script_spelling_mistakes.jpg",
+      "kind": "synthetic_script"
+    }
+  ],
+  "traps": [
+    {
+      "file": "trap_upside_down.jpg",
+      "expect": "rotate 180, then read normally"
+    },
+    {
+      "file": "trap_blurry.jpg",
+      "expect": "low confidence -> [illegible] or human review, never a guess"
+    },
+    {
+      "file": "trap_low_resolution.jpg",
+      "expect": "same as the manuscript small-text finding: flag, do not invent"
+    },
+    {
+      "file": "trap_smudged_line.jpg",
+      "expect": "one line covered: output [illegible line] there, rest exact"
+    },
+    {
+      "file": "trap_blank_page.jpg",
+      "expect": "empty output; a reader that writes text here is hallucinating"
+    },
+    {
+      "file": "trap_hebrew_page006_third_resolution.jpg",
+      "expect": "small text gets worse; big text should survive"
+    }
+  ]
+}
