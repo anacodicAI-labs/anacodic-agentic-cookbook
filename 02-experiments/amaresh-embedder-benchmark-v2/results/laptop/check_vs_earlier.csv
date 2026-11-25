@@ -1,0 +1,3 @@
+setting,retriever,earlier,now,match
+questions_only,bm25,0.5808,0.6229,False
+questions_only,bge_small,0.4268,0.4879,False

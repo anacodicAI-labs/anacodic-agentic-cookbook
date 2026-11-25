@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-11-30T13:12:43+0530",
+  "profile": "laptop",
+  "mode": "quick",
+  "seed": 42,
+  "bootstrap_iters": 500,
+  "hardware": {
+    "device": "cuda",
+    "python": "3.14.8",
+    "platform": "Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "colab": false,
+    "torch": "2.15.0+cu132",
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "arch": "sm_75",
+    "vram_gb": 3.6,
+    "transformers": "5.24.1",
+    "sentence_transformers": "6.3.0",
+    "faiss": "1.16.0",
+    "bm25s": "0.3.16",
+    "pylate": null,
+    "plotly": "7.2.0",
+    "ram_gb": 15.0
+  },
+  "data_hash": {
+    "questions": "49be5e2c653f7aaf",
+    "chunks": "01f75acc979df8b7"
+  },
+  "hard_file": "/home/amareshhebbar/projects/anacodic-agentic-cookbook/02-experiments/amaresh-embedder-benchmark-v2/results/laptop/hard_questions.jsonl",
+  "question_set": "ec338cb963bf",
+  "questions_per_split": {
+    "original": 150,
+    "lexical_gap": 7,
+    "multi_hop": 5,
+    "no_anchor": 3,
+    "reasoning": 1
+  },
+  "text_field": "embed_text",
+  "rrf_k": 60,
+  "top_k": 100,
+  "retrievers": {
+    "bm25": {
+      "name": "BM25",
+      "family": "lexical",
+      "kind": "bm25",
+      "model": null,
+      "query_prefix": null,
+      "doc_prefix": null,
+      "max_len": null,
+      "settings": [
+        "questions_only"
+      ]
+    },
+    "bge_small": {
+      "name": "BGE small v1.5",
+      "family": "open_dense",
+      "kind": "st",
+      "model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "doc_prefix": "",
+      "max_len": 512,
+      "settings": [
+        "questions_only"
+      ]
+    },
+    "gte_modernbert": {
+      "name": "GTE ModernBERT base",
+      "family": "open_dense",
+      "kind": "st",
+      "model": "Alibaba-NLP/gte-modernbert-base",
+      "query_prefix": "",
+      "doc_prefix": "",
+      "max_len": 512,
+      "settings": [
+        "questions_only"
+      ]
+    }
+  },
+  "failed": {}
+}
