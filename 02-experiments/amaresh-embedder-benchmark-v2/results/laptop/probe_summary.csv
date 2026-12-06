@@ -1,0 +1,4 @@
+key,name,family,first_call_ms,first_per_question_ms,warm_median_ms,repeat_stability,batch_agreement
+bm25,BM25,lexical,0.4873969999152905,0.19780899981469702,0.1716159999887168,1.0,1.0
+bge_small,BGE small v1.5,open_dense,484.9253070001396,13.657285999897795,13.426523999896744,1.0,1.0
+gte_modernbert,GTE ModernBERT base,open_dense,105.59915299973,54.48062699997536,54.209990999879665,1.0,1.0
