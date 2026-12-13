@@ -49,10 +49,50 @@ chunks. Raising that share is the first task below.
 - One chunker (300-word windows, 50 overlap).
 - No reranker yet.
 
-## Next
+## Concepts
 
-1. Locate more evidence: 60% of evidence sentences are paraphrased and miss the 80% word-overlap
-   rule. Try embedding similarity between each evidence sentence and each chunk, check 20 matches
-   by hand, then rerun with more questions.
-2. Add a reranker (`BAAI/bge-reranker-v2-m3`) on the hybrid top 50 and score again.
-3. Notebook 02: HippoRAG 2, same questions, same scoring.
+**Multi-hop question.** The answer needs two or more passages joined. Example: "Which drug helps
+against the virus first reported in Wuhan?" needs passage A (the virus is SARS-CoV-2) and passage B
+(remdesivir treats SARS-CoV-2). Neither answers it alone.
+
+**Why normal search struggles.** BM25 and embedding search score each passage against the question
+on its own. Passage B never mentions Wuhan, so it can rank low even though the answer needs it.
+
+**Baseline first.** BM25, an embedder and hybrid are scored before any graph method, so a graph
+result has a bar to beat. A graph method counts only if it raises all-evidence@10 with a paired 95%
+CI above zero.
+
+**Reranker.** A cross-encoder reads the question and each candidate passage together and re-scores
+the top 50 from the first stage. Slower than search, so it runs on a short list only.
+
+**Graph retrieval (HippoRAG 2).** An LLM extracts entities and relations from the passages into a
+graph. At query time it starts from the entities in the question and spreads through the graph
+(personalized PageRank) to reach connected passages, including ones that share no words with the
+question.
+
+**Evidence matching and its bias.** The dataset gives evidence as sentences, often reworded from the
+corpus. Matching them to chunks by shared words keeps only evidence that shares words with the
+text, which is the same bias that favours BM25. Matching by meaning, with a model that is not one of
+the retrievers being tested, avoids that.
+
+## Order of work
+
+1. Match evidence by meaning: embed each evidence sentence and each chunk with a model **not** used
+   as a retriever here (for example `intfloat/e5-large-v2`), take the best chunk above a similarity
+   threshold, and hand check 20 matches. Report the matched share (now 40%).
+2. Rerun notebook 01 on the larger question set: BM25, BGE small, hybrid.
+3. Add the reranker (`BAAI/bge-reranker-v2-m3`) on the hybrid top 50 and score again.
+4. Notebook 02: HippoRAG 2 on the same questions and scoring.
+5. Report results by word-overlap group as well as overall.
+
+## Free models
+
+| Step | Model | Cost |
+|---|---|---|
+| Evidence matching | `intfloat/e5-large-v2` (or another open embedder not under test) | free, local |
+| Retrievers | BM25 (`bm25s`), `BAAI/bge-small-en-v1.5` | free, local |
+| Reranker | `BAAI/bge-reranker-v2-m3` | free, local (GPU helps; free Colab is enough) |
+| HippoRAG 2 graph building | an open LLM run locally, or a free-tier hosted API | free only |
+| HippoRAG 2 embeddings | an open embedder, the same one used as the dense retriever | free, local |
+
+No paid API keys. If a step needs a hosted LLM, use a free tier and stay under its limits.
