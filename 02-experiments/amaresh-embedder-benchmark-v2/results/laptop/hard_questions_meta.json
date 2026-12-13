@@ -1,0 +1,51 @@
+{
+  "created": "2026-11-26",
+  "profile": "laptop",
+  "mode": "quick",
+  "seed": 42,
+  "generator_model": "qwen3:4b",
+  "judge_model": "gemma3:4b",
+  "targets": {
+    "lexical_gap": 12,
+    "multi_hop": 8,
+    "no_anchor": 8,
+    "reasoning": 8
+  },
+  "overlap_max": 0.25,
+  "max_per_paper": 8,
+  "funnel": {
+    "lexical_gap": {
+      "candidates": 36,
+      "passed_rules": 11,
+      "bm25_misses": 9,
+      "judge_kept": 7,
+      "final": 7
+    },
+    "multi_hop": {
+      "candidates": 24,
+      "passed_rules": 9,
+      "bm25_misses": 9,
+      "judge_kept": 5,
+      "final": 5
+    },
+    "no_anchor": {
+      "candidates": 24,
+      "passed_rules": 11,
+      "bm25_misses": 3,
+      "judge_kept": 3,
+      "final": 3
+    },
+    "reasoning": {
+      "candidates": 24,
+      "passed_rules": 13,
+      "bm25_misses": 1,
+      "judge_kept": 1,
+      "final": 1
+    }
+  },
+  "source_data_hash": {
+    "questions": "49be5e2c653f7aaf",
+    "chunks": "01f75acc979df8b7"
+  },
+  "bm25_filter": "gold chunk not in BM25 top 10 on the 137 question papers (multi_hop: not both in top 10)"
+}

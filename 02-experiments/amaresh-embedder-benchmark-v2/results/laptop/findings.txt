@@ -1,0 +1,52 @@
+Embedder benchmark v2 | profile laptop | mode quick | 2026-11-30
+questions: original 150, lexical_gap 7, multi_hop 5, no_anchor 3, reasoning 1
+
+[questions_only | original] BM25 0.623
+  BM25                                     0.623 (0.551 to 0.683)  +0.000  tied with BM25
+  BM25 + BGE small v1.5                    0.612 (0.549 to 0.679)  -0.011  tied with BM25
+  BM25 + GTE ModernBERT base               0.593 (0.519 to 0.666)  -0.030  tied with BM25
+  BGE small v1.5                           0.488 (0.415 to 0.560)  -0.135  loses to BM25
+  GTE ModernBERT base                      0.477 (0.405 to 0.553)  -0.146  loses to BM25
+  0 of 4 retrievers beat BM25 significantly
+
+[questions_only | hard_all] BM25 0.031
+  BGE small v1.5                           0.189 (0.071 to 0.332)  +0.158  beats BM25
+  GTE ModernBERT base                      0.166 (0.047 to 0.309)  +0.135  beats BM25
+  BM25 + GTE ModernBERT base               0.080 (0.011 to 0.170)  +0.049  beats BM25
+  BM25 + BGE small v1.5                    0.072 (0.000 to 0.172)  +0.040  tied with BM25
+  BM25                                     0.031 (0.000 to 0.079)  +0.000  tied with BM25
+  3 of 4 retrievers beat BM25 significantly
+
+[questions_only | lexical_gap] BM25 0.000
+  BGE small v1.5                           0.235 (0.000 to 0.490)  +0.235  tied with BM25
+  GTE ModernBERT base                      0.191 (0.000 to 0.477)  +0.191  tied with BM25
+  BM25 + GTE ModernBERT base               0.024 (0.000 to 0.073)  +0.024  tied with BM25
+  BM25 + BGE small v1.5                    0.021 (0.000 to 0.063)  +0.021  tied with BM25
+  BM25                                     0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  0 of 4 retrievers beat BM25 significantly
+
+[questions_only | multi_hop] BM25 0.100
+  GTE ModernBERT base                      0.247 (0.047 to 0.447)  +0.147  tied with BM25
+  BGE small v1.5                           0.228 (0.044 to 0.429)  +0.127  tied with BM25
+  BM25 + GTE ModernBERT base               0.223 (0.039 to 0.429)  +0.122  beats BM25
+  BM25 + BGE small v1.5                    0.200 (0.000 to 0.417)  +0.100  tied with BM25
+  BM25                                     0.100 (0.000 to 0.206)  +0.000  tied with BM25
+  1 of 4 retrievers beat BM25 significantly
+
+[questions_only | no_anchor] BM25 0.000
+  BGE small v1.5                           0.082 (0.000 to 0.247)  +0.082  tied with BM25
+  GTE ModernBERT base                      0.028 (0.000 to 0.085)  +0.028  tied with BM25
+  BM25                                     0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  BM25 + BGE small v1.5                    0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  BM25 + GTE ModernBERT base               0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  0 of 4 retrievers beat BM25 significantly
+
+[questions_only | reasoning] BM25 0.000
+  BGE small v1.5                           0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  BM25                                     0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  BM25 + BGE small v1.5                    0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  BM25 + GTE ModernBERT base               0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  GTE ModernBERT base                      0.000 (0.000 to 0.000)  +0.000  tied with BM25
+  0 of 4 retrievers beat BM25 significantly
+
+check against earlier runs: bm25 questions_only 0.6229 vs 0.5808 (differs), bge_small questions_only 0.4879 vs 0.4268 (differs)

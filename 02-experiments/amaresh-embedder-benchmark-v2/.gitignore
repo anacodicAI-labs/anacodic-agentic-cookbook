@@ -1,0 +1,6 @@
+.env
+cache/
+results/*/runs/
+results/*/improve/
+results/*/work/
+*.pkl

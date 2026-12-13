@@ -1,0 +1,22 @@
+setting,retriever,name,label,qid,first_rank,rank_text
+questions_only,bm25,BM25,Q1 lexical gap,hard-lg-0002,,miss
+questions_only,bm25,BM25,Q2 lexical gap,hard-lg-0007,43.0,43
+questions_only,bm25,BM25,Q3 multi hop,hard-mh-0001,4.0,4 & miss
+questions_only,bm25,BM25,Q4 multi hop,hard-mh-0002,5.0,5 & miss
+questions_only,bm25,BM25,Q5 no anchor,hard-na-0003,49.0,49
+questions_only,bm25,BM25,Q6 no anchor,hard-na-0002,,miss
+questions_only,bm25,BM25,Q7 reasoning,hard-rs-0001,,miss
+questions_only,bge_small,BGE small v1.5,Q1 lexical gap,hard-lg-0002,,miss
+questions_only,bge_small,BGE small v1.5,Q2 lexical gap,hard-lg-0007,4.0,4
+questions_only,bge_small,BGE small v1.5,Q3 multi hop,hard-mh-0001,1.0,1 & miss
+questions_only,bge_small,BGE small v1.5,Q4 multi hop,hard-mh-0002,6.0,6 & 13
+questions_only,bge_small,BGE small v1.5,Q5 no anchor,hard-na-0003,77.0,77
+questions_only,bge_small,BGE small v1.5,Q6 no anchor,hard-na-0002,,miss
+questions_only,bge_small,BGE small v1.5,Q7 reasoning,hard-rs-0001,,miss
+questions_only,gte_modernbert,GTE ModernBERT base,Q1 lexical gap,hard-lg-0002,,miss
+questions_only,gte_modernbert,GTE ModernBERT base,Q2 lexical gap,hard-lg-0007,13.0,13
+questions_only,gte_modernbert,GTE ModernBERT base,Q3 multi hop,hard-mh-0001,1.0,1 & miss
+questions_only,gte_modernbert,GTE ModernBERT base,Q4 multi hop,hard-mh-0002,25.0,25 & 91
+questions_only,gte_modernbert,GTE ModernBERT base,Q5 no anchor,hard-na-0003,,miss
+questions_only,gte_modernbert,GTE ModernBERT base,Q6 no anchor,hard-na-0002,,miss
+questions_only,gte_modernbert,GTE ModernBERT base,Q7 reasoning,hard-rs-0001,,miss
