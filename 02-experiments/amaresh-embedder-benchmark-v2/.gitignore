@@ -4,3 +4,4 @@ results/*/runs/
 results/*/improve/
 results/*/work/
 *.pkl
+logs/
