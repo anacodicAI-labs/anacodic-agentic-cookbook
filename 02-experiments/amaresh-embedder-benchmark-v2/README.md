@@ -29,14 +29,14 @@ This experiment does three things:
 
 | split | what changes | kept only if |
 |---|---|---|
-| `lexical_gap` | same answer as an original question, words swapped for synonyms or lay terms | word overlap with the passage at most 0.25 and BM25 misses it |
-| `multi_hop` | the answer needs two chunks, from one paper or two | BM25 does not get both chunks in its top 10 |
-| `no_anchor` | study names, strains, places, dates and numbers removed | no capitalised names or digits and BM25 misses it |
-| `reasoning` | numeric comparison or a negative finding | the answer span is copied from the passage and BM25 misses it |
+| `lexical_gap` | same answer as an original question, words swapped for synonyms or lay terms | word overlap with the passage at most 0.25 |
+| `multi_hop` | the answer needs two chunks, from one paper or two | word overlap with the two passages at most 0.5, and the judge confirms both passages are needed |
+| `no_anchor` | study names, strains, places, dates and numbers removed | no capitalised names or digits, word overlap at most 0.5 |
+| `reasoning` | numeric comparison or a negative finding | the answer span is copied from the passage, word overlap at most 0.5 |
 
-Every kept question also passes a second model as judge: answerable from the passage, same answer as the reference, self contained, not generic, and for `multi_hop` truly needs both passages. Then you hand check 30.
+Every kept question also passes a second model as judge: answerable from the passage, same answer as the reference, self contained, not generic, and for `multi_hop` truly needs both passages. Then you hand check 50.
 
-These splits were picked because BM25 fails on them, so they favour non lexical retrievers by design. Always report them next to the original split.
+No split is filtered by a retriever's results. An earlier version kept only questions BM25 missed, which made BM25 score near zero by construction; hardness now comes from the question wording (overlap caps), and BM25 ranks are recorded for analysis only. Always report the hard splits next to the original split.
 
 ## Retrievers
 
