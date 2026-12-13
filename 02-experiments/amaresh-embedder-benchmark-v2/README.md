@@ -29,14 +29,14 @@ This experiment does three things:
 
 | split | what changes | kept only if |
 |---|---|---|
-| `lexical_gap` | same answer as an original question, words swapped for synonyms or lay terms | word overlap with the passage at most 0.25 and BM25 misses it |
-| `multi_hop` | the answer needs two chunks, from one paper or two | BM25 does not get both chunks in its top 10 |
-| `no_anchor` | study names, strains, places, dates and numbers removed | no capitalised names or digits and BM25 misses it |
-| `reasoning` | numeric comparison or a negative finding | the answer span is copied from the passage and BM25 misses it |
+| `lexical_gap` | same answer as an original question, words swapped for synonyms or lay terms | word overlap with the passage at most 0.25 |
+| `multi_hop` | the answer needs two chunks, from one paper or two | word overlap with the two passages at most 0.5, and the judge confirms both passages are needed |
+| `no_anchor` | study names, strains, places, dates and numbers removed | no capitalised names or digits, word overlap at most 0.5 |
+| `reasoning` | numeric comparison or a negative finding | the answer span is copied from the passage, word overlap at most 0.5 |
 
-Every kept question also passes a second model as judge: answerable from the passage, same answer as the reference, self contained, not generic, and for `multi_hop` truly needs both passages. Then you hand check 30.
+Every kept question also passes a second model as judge: answerable from the passage, same answer as the reference, self contained, not generic, and for `multi_hop` truly needs both passages. Then you hand check 50.
 
-These splits were picked because BM25 fails on them, so they favour non lexical retrievers by design. Always report them next to the original split.
+No split is filtered by a retriever's results. An earlier version kept only questions BM25 missed, which made BM25 score near zero by construction; hardness now comes from the question wording (overlap caps), and BM25 ranks are recorded for analysis only. Always report the hard splits next to the original split.
 
 ## Retrievers
 
@@ -86,12 +86,48 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 ## Order of work
 
-1. Notebook 01 on Colab (better generator), quick mode. Read the examples it prints.
-2. Notebook 01, full mode. Fill `results/colab/hand_check.csv`, rerun Step 38.
-3. Set `PROMOTE_HARD=1` and run Step 39, so both machines use the same questions.
-4. Set `OPEN_PR=1` and run Step 42. It prints the PR link on the HF dataset.
-5. Notebook 02, full mode, on Colab. Optional: the same on the laptop for the speed comparison.
-6. Notebook 03, full mode.
+1. Notebook 01 on Colab, quick mode, with a stronger free generator than `qwen3:4b`. Read the examples it prints.
+2. Notebook 01, full mode. Aim for at least 250 hard questions in total (the full-mode targets allow up to 1,000).
+3. Hand check (see below), then rerun Step 38.
+4. Set `PROMOTE_HARD=1` and run Step 39, so both machines use the same questions.
+5. Only if the hand check passes: set `OPEN_PR=1` and run Step 42. It prints the PR link on the HF dataset.
+6. Notebook 02, full mode, round 1, then round 2 (see below).
+7. Notebook 03, full mode, on the best retriever from round 2.
+
+### Hand check
+
+The notebook writes `hand_check.csv` with 50 questions drawn at random from the hard set
+(20 `lexical_gap`, 10 each of the other types). The generator wrote the questions and reference
+answers; the hand check measures how many of them are correct. For each row:
+
+| Check | Mark `n` when |
+|---|---|
+| Answerable | the passage does not contain the answer |
+| Reference answer | the reference answer does not answer the question |
+| Self contained | the question only makes sense next to the passage |
+
+Put `y` or `n` in `ok`, and a short note for every `n`. Then:
+
+| Share ok | Action |
+|---|---|
+| 90% or more | publish, and state the share on the dataset card |
+| 70% to 90% | fix the most common failure (prompt or judge), regenerate, check again |
+| under 70% | do not publish; use a stronger generator |
+
+### Retriever rounds
+
+| Round | Retrievers (`BENCH_EMBEDDERS`) | Why |
+|---|---|---|
+| 1 | `bm25`, `bge_small`, `qwen3_06b`, hybrid | baseline comparable with earlier runs, plus one strong model that fits free Colab |
+| 2 | `bge_m3_dense`, `bge_m3_sparse`, `embeddinggemma`, `gte_modernbert`, `arctic_l_v2`, `nomic_v2`, `octen_06b`, `splade_v3`, `colbert_small`, `qwen3_4b` (Colab GPU) | the rest of the open models |
+| 2 | rerankers `bge-reranker-v2-m3`, Qwen3 reranker on the best first stage | step 4 of the ladder |
+
+All round 1 and round 2 models are open weights and run locally at no cost. `embeddinggemma` and
+`splade_v3` need the licence accepted on Hugging Face first. `jina_v3` is CC BY-NC (research use
+only).
+
+API embedders (`gemini`, `voyage_4_large`, `cohere_v4`, `jina_api`, `mistral_embed`) are optional.
+Use them only on a free tier with no card on file, and skip any that would need billing.
 
 ## Useful settings
 
