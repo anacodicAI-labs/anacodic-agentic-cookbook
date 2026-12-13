@@ -11,7 +11,7 @@ passage each, so the next test uses questions that need several.
 
 Medical subset of [GraphRAG-Bench](https://huggingface.co/datasets/GraphRAG-Bench/GraphRAG-Bench)
 ([paper](https://arxiv.org/abs/2506.05690)), **Complex Reasoning** questions (509). Each question
-lists the evidence sentences its answer rests on. The corpus is one long clinical guideline text.
+lists the evidence sentences its answer rests on. The corpus is one combined text of NCCN-derived clinical guidelines covering several cancers.
 
 The notebooks download the data at run time. Nothing from the dataset is committed here: the
 dataset card does not state a licence, so use it from the source.
