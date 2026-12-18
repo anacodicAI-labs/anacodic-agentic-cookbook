@@ -20,7 +20,8 @@ This experiment does three things:
 | `02-embedder-benchmark.ipynb` | runs every retriever, builds the leaderboard and the graphs |
 | `03-retrieval-improvements.ipynb` | upgrade ladder, contextual headers, chunk size, and `pipeline_recommendation.md` |
 | `covidbench.py` | shared code: data loading, metrics, bootstrap, encoders, indexes, caching |
-| `profiles.json` | the `colab` and `laptop` profiles |
+| `profiles.json` | the `colab`, `kaggle` and `laptop` profiles |
+| `kaggle_run.py` | one cell launcher for Kaggle: runs notebook 01, then notebook 02 round 1, and zips the results |
 | `embedders.json` | every retriever with its model, prompts and batch size |
 | `hard/` | the shared hard question set (written by notebook 01, Step 39) |
 | `results/colab/`, `results/laptop/` | outputs, kept apart per machine |
@@ -59,6 +60,25 @@ Two models are gated on HF: `google/embeddinggemma-300m` and `naver/splade-v3`. 
 4. Run notebook 01 once in quick mode (the default) to check the prompts. Then add the secret `BENCH_MODE` with value `full` and run all three notebooks in order.
 
 The cache and results live on Drive, so after a disconnect you rerun the notebook and it continues from the last saved shard.
+
+## How to run on Kaggle
+
+1. New notebook. Settings: Accelerator `GPU T4 x2`, Internet on. Do not pick P100, current PyTorch no longer supports it.
+2. Optional: add `HF_TOKEN` under Add-ons > Secrets.
+3. Paste this in one cell. Set `BENCH_STAGE` to `quick` first, then `full`.
+
+```python
+import os, subprocess
+os.environ["BENCH_STAGE"] = "quick"
+ROOT = "/kaggle/working/anacodic-agentic-cookbook"
+if not os.path.exists(ROOT):
+    subprocess.run(f"git clone --depth 1 -b amaresh/hard-questions-round1 https://github.com/amareshhebbar/anacodic-agentic-cookbook.git {ROOT}", shell=True, check=True)
+exec(open(f"{ROOT}/02-experiments/amaresh-embedder-benchmark-v2/kaggle_run.py").read())
+```
+
+`kaggle_run.py` runs notebook 01, stops Ollama, then runs notebook 02 round 1 (`bm25`, `bge_small`, `qwen3_06b` and their hybrids). Both notebooks are executed with papermill and saved after every cell. At the end it writes `pr17_results_<mode>.zip` with the executed notebooks, `results/kaggle/` and `hard/`.
+
+For the full run use `Save Version > Save & Run All`, so it runs in the background. If it stops at the 12 hour limit, attach the output of that version with `Add Input > Your Work > Notebook Output Files` and run again. `kaggle_run.py` copies the cache and saved calls back before it starts, so finished work is not repeated. Output from a run in the other mode is ignored.
 
 ## How to run on the laptop
 
