@@ -1,4 +1,5 @@
 import os
+import json
 import glob
 import time
 import shutil
@@ -71,7 +72,7 @@ def pack():
                 rel = "/" + p.relative_to(EXP).as_posix()
                 if p.is_file() and not any(s in rel for s in skip):
                     z.write(p, rel.lstrip("/"))
-        for p in (RES / "work").glob("*.csv"):
+        for p in list((RES / "work").glob("*.csv")) + list((RES / "work").glob("errors.jsonl")):
             z.write(p, p.relative_to(EXP).as_posix())
     print("download this file from the Output tab:", out, f"{out.stat().st_size / 2**20:.1f} MB")
 
@@ -95,6 +96,10 @@ rc1 = run_nb("01-build-hard-questions.ipynb")
 sh("pkill -f 'ollama serve'", check=False)
 time.sleep(5)
 rc2 = run_nb("02-embedder-benchmark.ipynb") if rc1 == 0 else -1
+FAIL = RES / "failures.json"
+if rc2 == 0 and FAIL.exists() and json.loads(FAIL.read_text() or "{}"):
+    print("retrievers failed:", FAIL.read_text(), flush=True)
+    rc2 = 3
 pack()
 for f in ("findings.txt", "hard_questions_meta.json"):
     p = RES / f
