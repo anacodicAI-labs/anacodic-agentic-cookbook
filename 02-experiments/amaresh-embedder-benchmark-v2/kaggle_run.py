@@ -88,13 +88,27 @@ RES.mkdir(parents=True, exist_ok=True)
 resume()
 (RES / ".mode").write_text(MODE)
 os.environ.update({"BENCH_PROFILE": "kaggle", "BENCH_MODE": MODE, "BENCH_EMBEDDERS": ROUND1,
-                   "PROMOTE_HARD": "1", "OPEN_PR": "0", "PYTHONUNBUFFERED": "1"})
+                   "PROMOTE_HARD": "1", "OPEN_PR": "0", "PYTHONUNBUFFERED": "1",
+                   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
 sh(f"pip install -q papermill -r {EXP}/requirements.txt")
 sh("python -c \"import kaleido; kaleido.get_chrome_sync()\"", check=False)
 
 rc1 = run_nb("01-build-hard-questions.ipynb")
-sh("pkill -f 'ollama serve'", check=False)
-time.sleep(5)
+def free_gpu():
+    sh("pkill -9 -f '[o]llama'", check=False)
+    for _ in range(30):
+        out = subprocess.run("nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits", shell=True, capture_output=True, text=True).stdout
+        used = [int(x) for x in out.split() if x.strip().isdigit()]
+        print("gpu memory used (MiB):", used, flush=True)
+        if used and max(used) < 1500:
+            return True
+        sh("pkill -9 -f '[o]llama'", check=False)
+        time.sleep(5)
+    return False
+
+
+if rc1 == 0 and not free_gpu():
+    print("GPU still busy after stopping Ollama", flush=True)
 rc2 = run_nb("02-embedder-benchmark.ipynb") if rc1 == 0 else -1
 FAIL = RES / "failures.json"
 if rc2 == 0 and FAIL.exists() and json.loads(FAIL.read_text() or "{}"):
