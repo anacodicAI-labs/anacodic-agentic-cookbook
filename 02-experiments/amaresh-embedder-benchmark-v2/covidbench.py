@@ -51,7 +51,7 @@ def env_bool(name, default=False):
 
 def in_colab():
     try:
-        return importlib.util.find_spec("google.colab") is not None
+        return importlib.util.find_spec("google.colab") is not None and os.path.exists("/var/colab/hostname")
     except ModuleNotFoundError:
         return False
 
