@@ -1,0 +1,77 @@
+Embedder benchmark v2 | profile kaggle | mode full | 2026-12-20
+questions: original 1840, lexical_gap 475, multi_hop 134, no_anchor 150, reasoning 150
+
+[questions_only | original] BM25 0.581
+  BM25                                     0.581 (0.562 to 0.599)  +0.000  tied with BM25
+  BM25 + BGE small v1.5                    0.544 (0.526 to 0.562)  -0.036  loses to BM25
+  BGE small v1.5                           0.428 (0.409 to 0.446)  -0.153  loses to BM25
+  0 of 2 retrievers beat BM25 significantly
+
+[questions_only | hard_all] BM25 0.121
+  BGE small v1.5                           0.290 (0.267 to 0.312)  +0.169  beats BM25
+  BM25 + BGE small v1.5                    0.222 (0.203 to 0.243)  +0.102  beats BM25
+  BM25                                     0.121 (0.105 to 0.137)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[questions_only | lexical_gap] BM25 0.040
+  BGE small v1.5                           0.235 (0.205 to 0.263)  +0.195  beats BM25
+  BM25 + BGE small v1.5                    0.134 (0.112 to 0.156)  +0.094  beats BM25
+  BM25                                     0.040 (0.028 to 0.053)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[questions_only | multi_hop] BM25 0.204
+  BGE small v1.5                           0.388 (0.338 to 0.439)  +0.184  beats BM25
+  BM25 + BGE small v1.5                    0.331 (0.284 to 0.380)  +0.127  beats BM25
+  BM25                                     0.204 (0.166 to 0.247)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[questions_only | no_anchor] BM25 0.162
+  BGE small v1.5                           0.317 (0.258 to 0.376)  +0.155  beats BM25
+  BM25 + BGE small v1.5                    0.305 (0.245 to 0.366)  +0.143  beats BM25
+  BM25                                     0.162 (0.118 to 0.208)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[questions_only | reasoning] BM25 0.260
+  BGE small v1.5                           0.350 (0.290 to 0.414)  +0.090  beats BM25
+  BM25 + BGE small v1.5                    0.324 (0.269 to 0.383)  +0.064  beats BM25
+  BM25                                     0.260 (0.205 to 0.323)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[full_with_decoys | original] BM25 0.466
+  BM25                                     0.466 (0.447 to 0.485)  +0.000  tied with BM25
+  BM25 + BGE small v1.5                    0.459 (0.440 to 0.477)  -0.007  tied with BM25
+  BGE small v1.5                           0.348 (0.330 to 0.366)  -0.118  loses to BM25
+  0 of 2 retrievers beat BM25 significantly
+
+[full_with_decoys | hard_all] BM25 0.072
+  BGE small v1.5                           0.204 (0.183 to 0.224)  +0.132  beats BM25
+  BM25 + BGE small v1.5                    0.162 (0.145 to 0.180)  +0.090  beats BM25
+  BM25                                     0.072 (0.060 to 0.086)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[full_with_decoys | lexical_gap] BM25 0.019
+  BGE small v1.5                           0.150 (0.126 to 0.175)  +0.131  beats BM25
+  BM25 + BGE small v1.5                    0.093 (0.075 to 0.112)  +0.074  beats BM25
+  BM25                                     0.019 (0.011 to 0.028)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[full_with_decoys | multi_hop] BM25 0.138
+  BGE small v1.5                           0.322 (0.273 to 0.373)  +0.184  beats BM25
+  BM25 + BGE small v1.5                    0.253 (0.212 to 0.298)  +0.116  beats BM25
+  BM25                                     0.138 (0.105 to 0.177)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[full_with_decoys | no_anchor] BM25 0.067
+  BGE small v1.5                           0.226 (0.172 to 0.284)  +0.159  beats BM25
+  BM25 + BGE small v1.5                    0.219 (0.168 to 0.277)  +0.152  beats BM25
+  BM25                                     0.067 (0.040 to 0.098)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+[full_with_decoys | reasoning] BM25 0.187
+  BGE small v1.5                           0.246 (0.192 to 0.308)  +0.060  beats BM25
+  BM25 + BGE small v1.5                    0.242 (0.192 to 0.299)  +0.056  beats BM25
+  BM25                                     0.187 (0.136 to 0.242)  +0.000  tied with BM25
+  2 of 2 retrievers beat BM25 significantly
+
+check against earlier runs: bm25 questions_only 0.5808 vs 0.5808 (match), bm25 full_with_decoys 0.4663 vs 0.4663 (match), bge_small questions_only 0.4275 vs 0.4268 (match), bge_small full_with_decoys 0.3481 vs 0.348 (match)
+failed: qwen3_06b

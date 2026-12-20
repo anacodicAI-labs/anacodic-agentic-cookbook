@@ -51,14 +51,18 @@ def env_bool(name, default=False):
 
 def in_colab():
     try:
-        return importlib.util.find_spec("google.colab") is not None
+        return importlib.util.find_spec("google.colab") is not None and os.path.exists("/var/colab/hostname")
     except ModuleNotFoundError:
         return False
 
 
+def in_kaggle():
+    return bool(os.environ.get("KAGGLE_KERNEL_RUN_TYPE")) or os.path.isdir("/kaggle/working")
+
+
 def load_profile(name=None):
     profiles = json.loads((HERE / "profiles.json").read_text(encoding="utf-8"))
-    name = name or env("BENCH_PROFILE") or ("colab" if in_colab() else "laptop")
+    name = name or env("BENCH_PROFILE") or ("colab" if in_colab() else "kaggle" if in_kaggle() else "laptop")
     if name not in profiles:
         raise ValueError(f"unknown profile '{name}', choose one of {list(profiles)}")
     p = dict(profiles[name])
@@ -119,7 +123,7 @@ def pick_device(choice="auto"):
 
 
 def hardware_info(device):
-    hw = {"device": device, "python": sys.version.split()[0], "platform": platform.platform(), "colab": in_colab()}
+    hw = {"device": device, "python": sys.version.split()[0], "platform": platform.platform(), "colab": in_colab(), "kaggle": in_kaggle()}
     try:
         import torch
         hw["torch"] = torch.__version__
@@ -337,7 +341,7 @@ def original_questions(corpus):
 
 def find_hard_file(profile):
     candidates = [env("HARD_QUESTIONS"), HERE / "hard" / "hard_questions.jsonl", results_dir(profile) / "hard_questions.jsonl"]
-    for other in ("colab", "laptop"):
+    for other in ("colab", "kaggle", "laptop"):
         if other != profile["name"]:
             candidates.append(HERE / "results" / other / "hard_questions.jsonl")
     for c in candidates:

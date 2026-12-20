@@ -1,0 +1,3 @@
+key,name,family,dim,model_load_s,corpus_encode_min,chunks_per_s,chunks_encoded,index_mb,from_cache,query_ms_batched,search_ms_questions_only
+bm25,BM25,lexical,,0.0,0.3,0.0,,0.0,False,0.0,1.81
+bge_small,BGE small v1.5,open_dense,384.0,1.9,3.7,290.5,64965.0,95.2,False,0.22,0.06

@@ -20,7 +20,8 @@ This experiment does three things:
 | `02-embedder-benchmark.ipynb` | runs every retriever, builds the leaderboard and the graphs |
 | `03-retrieval-improvements.ipynb` | upgrade ladder, contextual headers, chunk size, and `pipeline_recommendation.md` |
 | `covidbench.py` | shared code: data loading, metrics, bootstrap, encoders, indexes, caching |
-| `profiles.json` | the `colab` and `laptop` profiles |
+| `profiles.json` | the `colab`, `kaggle` and `laptop` profiles |
+| `kaggle_run.py` | one cell launcher for Kaggle: runs notebook 01, then notebook 02 round 1, and zips the results |
 | `embedders.json` | every retriever with its model, prompts and batch size |
 | `hard/` | the shared hard question set (written by notebook 01, Step 39) |
 | `results/colab/`, `results/laptop/` | outputs, kept apart per machine |
@@ -29,14 +30,14 @@ This experiment does three things:
 
 | split | what changes | kept only if |
 |---|---|---|
-| `lexical_gap` | same answer as an original question, words swapped for synonyms or lay terms | word overlap with the passage at most 0.25 and BM25 misses it |
-| `multi_hop` | the answer needs two chunks, from one paper or two | BM25 does not get both chunks in its top 10 |
-| `no_anchor` | study names, strains, places, dates and numbers removed | no capitalised names or digits and BM25 misses it |
-| `reasoning` | numeric comparison or a negative finding | the answer span is copied from the passage and BM25 misses it |
+| `lexical_gap` | same answer as an original question, words swapped for synonyms or lay terms | word overlap with the passage at most 0.25 |
+| `multi_hop` | the answer needs two chunks, from one paper or two | word overlap with the two passages at most 0.5, and the judge confirms both passages are needed |
+| `no_anchor` | study names, strains, places, dates and numbers removed | no capitalised names or digits, word overlap at most 0.5 |
+| `reasoning` | numeric comparison or a negative finding | the answer span is copied from the passage, word overlap at most 0.5 |
 
-Every kept question also passes a second model as judge: answerable from the passage, same answer as the reference, self contained, not generic, and for `multi_hop` truly needs both passages. Then you hand check 30.
+Every kept question also passes a second model as judge: answerable from the passage, same answer as the reference, self contained, not generic, and for `multi_hop` truly needs both passages. Then you hand check 50.
 
-These splits were picked because BM25 fails on them, so they favour non lexical retrievers by design. Always report them next to the original split.
+No split is filtered by a retriever's results. An earlier version kept only questions BM25 missed, which made BM25 score near zero by construction; hardness now comes from the question wording (overlap caps), and BM25 ranks are recorded for analysis only. Always report the hard splits next to the original split.
 
 ## Retrievers
 
@@ -59,6 +60,25 @@ Two models are gated on HF: `google/embeddinggemma-300m` and `naver/splade-v3`. 
 4. Run notebook 01 once in quick mode (the default) to check the prompts. Then add the secret `BENCH_MODE` with value `full` and run all three notebooks in order.
 
 The cache and results live on Drive, so after a disconnect you rerun the notebook and it continues from the last saved shard.
+
+## How to run on Kaggle
+
+1. New notebook. Settings: Accelerator `GPU T4 x2`, Internet on. Do not pick P100, current PyTorch no longer supports it.
+2. Optional: add `HF_TOKEN` under Add-ons > Secrets.
+3. Paste this in one cell. Set `BENCH_STAGE` to `quick` first, then `full`.
+
+```python
+import os, subprocess
+os.environ["BENCH_STAGE"] = "quick"
+ROOT = "/kaggle/working/anacodic-agentic-cookbook"
+if not os.path.exists(ROOT):
+    subprocess.run(f"git clone --depth 1 -b amaresh/hard-questions-round1 https://github.com/amareshhebbar/anacodic-agentic-cookbook.git {ROOT}", shell=True, check=True)
+exec(open(f"{ROOT}/02-experiments/amaresh-embedder-benchmark-v2/kaggle_run.py").read())
+```
+
+`kaggle_run.py` runs notebook 01, stops Ollama, then runs notebook 02 round 1 (`bm25`, `bge_small`, `qwen3_06b` and their hybrids). Both notebooks are executed with papermill and saved after every cell. At the end it writes `pr17_results_<mode>.zip` with the executed notebooks, `results/kaggle/` and `hard/`.
+
+For the full run use `Save Version > Save & Run All`, so it runs in the background. If it stops at the 12 hour limit, attach the output of that version with `Add Input > Your Work > Notebook Output Files` and run again. `kaggle_run.py` copies the cache and saved calls back before it starts, so finished work is not repeated. Output from a run in the other mode is ignored.
 
 ## How to run on the laptop
 
@@ -86,12 +106,48 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 ## Order of work
 
-1. Notebook 01 on Colab (better generator), quick mode. Read the examples it prints.
-2. Notebook 01, full mode. Fill `results/colab/hand_check.csv`, rerun Step 38.
-3. Set `PROMOTE_HARD=1` and run Step 39, so both machines use the same questions.
-4. Set `OPEN_PR=1` and run Step 42. It prints the PR link on the HF dataset.
-5. Notebook 02, full mode, on Colab. Optional: the same on the laptop for the speed comparison.
-6. Notebook 03, full mode.
+1. Notebook 01 on Colab, quick mode, with a stronger free generator than `qwen3:4b`. Read the examples it prints.
+2. Notebook 01, full mode. Aim for at least 250 hard questions in total (the full-mode targets allow up to 1,000).
+3. Hand check (see below), then rerun Step 38.
+4. Set `PROMOTE_HARD=1` and run Step 39, so both machines use the same questions.
+5. Only if the hand check passes: set `OPEN_PR=1` and run Step 42. It prints the PR link on the HF dataset.
+6. Notebook 02, full mode, round 1, then round 2 (see below).
+7. Notebook 03, full mode, on the best retriever from round 2.
+
+### Hand check
+
+The notebook writes `hand_check.csv` with 50 questions drawn at random from the hard set
+(20 `lexical_gap`, 10 each of the other types). The generator wrote the questions and reference
+answers; the hand check measures how many of them are correct. For each row:
+
+| Check | Mark `n` when |
+|---|---|
+| Answerable | the passage does not contain the answer |
+| Reference answer | the reference answer does not answer the question |
+| Self contained | the question only makes sense next to the passage |
+
+Put `y` or `n` in `ok`, and a short note for every `n`. Then:
+
+| Share ok | Action |
+|---|---|
+| 90% or more | publish, and state the share on the dataset card |
+| 70% to 90% | fix the most common failure (prompt or judge), regenerate, check again |
+| under 70% | do not publish; use a stronger generator |
+
+### Retriever rounds
+
+| Round | Retrievers (`BENCH_EMBEDDERS`) | Why |
+|---|---|---|
+| 1 | `bm25`, `bge_small`, `qwen3_06b`, hybrid | baseline comparable with earlier runs, plus one strong model that fits free Colab |
+| 2 | `bge_m3_dense`, `bge_m3_sparse`, `embeddinggemma`, `gte_modernbert`, `arctic_l_v2`, `nomic_v2`, `octen_06b`, `splade_v3`, `colbert_small`, `qwen3_4b` (Colab GPU) | the rest of the open models |
+| 2 | rerankers `bge-reranker-v2-m3`, Qwen3 reranker on the best first stage | step 4 of the ladder |
+
+All round 1 and round 2 models are open weights and run locally at no cost. `embeddinggemma` and
+`splade_v3` need the licence accepted on Hugging Face first. `jina_v3` is CC BY-NC (research use
+only).
+
+API embedders (`gemini`, `voyage_4_large`, `cohere_v4`, `jina_api`, `mistral_embed`) are optional.
+Use them only on a free tier with no card on file, and skip any that would need billing.
 
 ## Useful settings
 
