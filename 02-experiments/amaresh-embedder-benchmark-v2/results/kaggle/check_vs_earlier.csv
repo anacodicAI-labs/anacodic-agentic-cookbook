@@ -1,0 +1,5 @@
+setting,retriever,earlier,now,match
+questions_only,bm25,0.5808,0.5808,True
+full_with_decoys,bm25,0.4663,0.4663,True
+questions_only,bge_small,0.4268,0.4275,True
+full_with_decoys,bge_small,0.348,0.3481,True

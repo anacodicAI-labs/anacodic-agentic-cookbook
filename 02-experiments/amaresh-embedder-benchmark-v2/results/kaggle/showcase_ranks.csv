@@ -1,0 +1,33 @@
+setting,retriever,name,label,qid,first_rank,rank_text
+questions_only,bm25,BM25,Q1 lexical gap,hard-lg-0130,65.0,65
+questions_only,bm25,BM25,Q2 lexical gap,hard-lg-0201,,miss
+questions_only,bm25,BM25,Q3 multi hop,hard-mh-0124,37.0,37 & 89
+questions_only,bm25,BM25,Q4 multi hop,hard-mh-0015,2.0,2 & 46
+questions_only,bm25,BM25,Q5 no anchor,hard-na-0020,5.0,5
+questions_only,bm25,BM25,Q6 no anchor,hard-na-0022,4.0,6 & 9 & 4
+questions_only,bm25,BM25,Q7 reasoning,hard-rs-0104,21.0,21
+questions_only,bm25,BM25,Q8 reasoning,hard-rs-0051,,miss
+full_with_decoys,bm25,BM25,Q1 lexical gap,hard-lg-0130,,miss
+full_with_decoys,bm25,BM25,Q2 lexical gap,hard-lg-0201,,miss
+full_with_decoys,bm25,BM25,Q3 multi hop,hard-mh-0124,,miss & miss
+full_with_decoys,bm25,BM25,Q4 multi hop,hard-mh-0015,18.0,18 & miss
+full_with_decoys,bm25,BM25,Q5 no anchor,hard-na-0020,12.0,12
+full_with_decoys,bm25,BM25,Q6 no anchor,hard-na-0022,4.0,8 & 11 & 4
+full_with_decoys,bm25,BM25,Q7 reasoning,hard-rs-0104,61.0,61
+full_with_decoys,bm25,BM25,Q8 reasoning,hard-rs-0051,,miss
+questions_only,bge_small,BGE small v1.5,Q1 lexical gap,hard-lg-0130,42.0,42
+questions_only,bge_small,BGE small v1.5,Q2 lexical gap,hard-lg-0201,6.0,6
+questions_only,bge_small,BGE small v1.5,Q3 multi hop,hard-mh-0124,1.0,1 & 18
+questions_only,bge_small,BGE small v1.5,Q4 multi hop,hard-mh-0015,2.0,2 & 8
+questions_only,bge_small,BGE small v1.5,Q5 no anchor,hard-na-0020,1.0,1
+questions_only,bge_small,BGE small v1.5,Q6 no anchor,hard-na-0022,1.0,1 & 85 & 3
+questions_only,bge_small,BGE small v1.5,Q7 reasoning,hard-rs-0104,6.0,6
+questions_only,bge_small,BGE small v1.5,Q8 reasoning,hard-rs-0051,11.0,11
+full_with_decoys,bge_small,BGE small v1.5,Q1 lexical gap,hard-lg-0130,86.0,86
+full_with_decoys,bge_small,BGE small v1.5,Q2 lexical gap,hard-lg-0201,9.0,9
+full_with_decoys,bge_small,BGE small v1.5,Q3 multi hop,hard-mh-0124,1.0,1 & 24
+full_with_decoys,bge_small,BGE small v1.5,Q4 multi hop,hard-mh-0015,2.0,2 & 8
+full_with_decoys,bge_small,BGE small v1.5,Q5 no anchor,hard-na-0020,1.0,1
+full_with_decoys,bge_small,BGE small v1.5,Q6 no anchor,hard-na-0022,1.0,1 & miss & 3
+full_with_decoys,bge_small,BGE small v1.5,Q7 reasoning,hard-rs-0104,7.0,7
+full_with_decoys,bge_small,BGE small v1.5,Q8 reasoning,hard-rs-0051,15.0,15

@@ -1,0 +1,3 @@
+key,name,family,first_call_ms,first_per_question_ms,warm_median_ms,repeat_stability,batch_agreement
+bm25,BM25,lexical,40.026046001003124,1.662023500102805,1.7050950009434018,1.0,1.0
+bge_small,BGE small v1.5,open_dense,645.1517199966474,12.253087497811066,11.559480499272468,1.0,1.0

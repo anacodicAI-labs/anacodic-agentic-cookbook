@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-12-20T03:14:37+0000",
+  "profile": "kaggle",
+  "mode": "full",
+  "seed": 42,
+  "bootstrap_iters": 2000,
+  "hardware": {
+    "device": "cuda",
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "colab": false,
+    "kaggle": true,
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "arch": "sm_75",
+    "vram_gb": 14.6,
+    "transformers": "5.20.2",
+    "sentence_transformers": "5.7.0",
+    "faiss": "1.16.1",
+    "bm25s": "0.3.17",
+    "pylate": null,
+    "plotly": "7.2.0",
+    "ram_gb": 31.3
+  },
+  "data_hash": {
+    "questions": "49be5e2c653f7aaf",
+    "chunks": "01f75acc979df8b7"
+  },
+  "hard_file": "/kaggle/working/anacodic-agentic-cookbook/02-experiments/amaresh-embedder-benchmark-v2/hard/hard_questions.jsonl",
+  "question_set": "6f7794b32be5",
+  "questions_per_split": {
+    "original": 1840,
+    "lexical_gap": 475,
+    "no_anchor": 150,
+    "reasoning": 150,
+    "multi_hop": 134
+  },
+  "text_field": "embed_text",
+  "rrf_k": 60,
+  "top_k": 100,
+  "retrievers": {
+    "bm25": {
+      "name": "BM25",
+      "family": "lexical",
+      "kind": "bm25",
+      "model": null,
+      "query_prefix": null,
+      "doc_prefix": null,
+      "max_len": null,
+      "settings": [
+        "questions_only",
+        "full_with_decoys"
+      ]
+    },
+    "bge_small": {
+      "name": "BGE small v1.5",
+      "family": "open_dense",
+      "kind": "st",
+      "model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "doc_prefix": "",
+      "max_len": 512,
+      "settings": [
+        "questions_only",
+        "full_with_decoys"
+      ]
+    },
+    "qwen3_06b": {
+      "name": "Qwen3 Embedding 0.6B",
+      "family": "open_dense",
+      "kind": "st",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "query_prefix": "Instruct: Given a question about COVID-19 research, retrieve passages from scientific papers that answer the question\nQuery:",
+      "doc_prefix": "",
+      "max_len": 512,
+      "settings": [
+        "questions_only",
+        "full_with_decoys"
+      ]
+    }
+  },
+  "failed": {
+    "qwen3_06b": "OutOfMemoryError: CUDA out of memory. Tried to allocate 768.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 376.81 MiB is free. Including non-PyTorch memory, this process has 14.19 GiB memory in use. Of the allocated memory 3.09 GiB is allocated by PyTorch, and 42.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segmen"
+  }
+}
