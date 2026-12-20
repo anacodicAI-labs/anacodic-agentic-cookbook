@@ -1,0 +1,56 @@
+{
+  "created": "2026-12-20",
+  "profile": "kaggle",
+  "mode": "full",
+  "seed": 42,
+  "generator_model": "qwen3:8b",
+  "judge_model": "gemma3:12b",
+  "targets": {
+    "lexical_gap": 500,
+    "multi_hop": 200,
+    "no_anchor": 150,
+    "reasoning": 150
+  },
+  "overlap_max": 0.25,
+  "max_per_paper": 8,
+  "funnel": {
+    "lexical_gap": {
+      "candidates": 1021,
+      "passed_rules": 617,
+      "bm25_misses_recorded": 552,
+      "judge_kept": 506,
+      "final": 475
+    },
+    "multi_hop": {
+      "candidates": 600,
+      "passed_rules": 278,
+      "bm25_misses_recorded": 256,
+      "judge_kept": 244,
+      "final": 134
+    },
+    "no_anchor": {
+      "candidates": 450,
+      "passed_rules": 362,
+      "bm25_misses_recorded": 242,
+      "judge_kept": 307,
+      "final": 150
+    },
+    "reasoning": {
+      "candidates": 447,
+      "passed_rules": 353,
+      "bm25_misses_recorded": 209,
+      "judge_kept": 297,
+      "final": 150
+    }
+  },
+  "source_data_hash": {
+    "questions": "49be5e2c653f7aaf",
+    "chunks": "01f75acc979df8b7"
+  },
+  "selection": "word overlap caps by type, code rules and judge; BM25 ranks recorded only, not used to filter",
+  "hand_check": {
+    "checked": 50,
+    "acceptable": 23,
+    "rate": 0.46
+  }
+}
