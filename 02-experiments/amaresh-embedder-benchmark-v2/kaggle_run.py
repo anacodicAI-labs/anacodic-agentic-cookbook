@@ -93,22 +93,39 @@ os.environ.update({"BENCH_PROFILE": "kaggle", "BENCH_MODE": MODE, "BENCH_EMBEDDE
 sh(f"pip install -q papermill -r {EXP}/requirements.txt")
 sh("python -c \"import kaleido; kaleido.get_chrome_sync()\"", check=False)
 
-rc1 = run_nb("01-build-hard-questions.ipynb")
+if STAGE == "round1":
+    rc1 = 0 if (EXP / "hard" / "hard_questions.jsonl").exists() and (RES / "hard_questions.jsonl").exists() else 1
+    print("round1: reusing hard questions from the attached output" if rc1 == 0 else "round1: no hard questions found, attach last night's output first", flush=True)
+else:
+    rc1 = run_nb("01-build-hard-questions.ipynb")
 def free_gpu():
     sh("pkill -9 -f '[o]llama'", check=False)
     for _ in range(30):
         out = subprocess.run("nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits", shell=True, capture_output=True, text=True).stdout
         used = [int(x) for x in out.split() if x.strip().isdigit()]
         print("gpu memory used (MiB):", used, flush=True)
-        if used and max(used) < 1500:
+        if used and min(used) < 1500:
             return True
         sh("pkill -9 -f '[o]llama'", check=False)
         time.sleep(5)
     return False
 
 
+def pick_gpu():
+    sh("nvidia-smi", check=False)
+    out = subprocess.run("nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits", shell=True, capture_output=True, text=True).stdout
+    rows = [[int(x) for x in line.split(",")] for line in out.strip().splitlines() if line.strip()]
+    if not rows:
+        return
+    idx, used = min(rows, key=lambda r: r[1])
+    os.environ["CUDA_VISIBLE_DEVICES"] = str(idx)
+    print(f"notebook 02 uses GPU {idx} ({used} MiB in use)", flush=True)
+
+
 if rc1 == 0 and not free_gpu():
     print("GPU still busy after stopping Ollama", flush=True)
+if rc1 == 0:
+    pick_gpu()
 rc2 = run_nb("02-embedder-benchmark.ipynb") if rc1 == 0 else -1
 FAIL = RES / "failures.json"
 if rc2 == 0 and FAIL.exists() and json.loads(FAIL.read_text() or "{}"):
