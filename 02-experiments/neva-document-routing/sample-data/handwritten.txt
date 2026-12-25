@@ -1,0 +1,3 @@
+This is a handwritten test page.
+It helps us measure how well OCR reads handwriting.
+The correct text is known for this experiment.
