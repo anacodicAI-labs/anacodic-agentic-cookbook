@@ -1,0 +1,694 @@
+{
+  "hf_repo": "anacodicai-labs/covidqa-bench",
+  "data_hashes": {
+    "questions": "49be5e2c653f7aaf",
+    "chunks": "01f75acc979df8b7"
+  },
+  "n_questions": 1840,
+  "n_filtered_questions": 1734,
+  "n_chunks_questions_only": 5949,
+  "n_chunks_full": 64965,
+  "cv_folds": 5,
+  "cv_grouping": "paper_id",
+  "embedders": [
+    "bge_small",
+    "gte_modernbert"
+  ],
+  "device": "auto",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "cv_selected_params": {
+    "questions_only": {
+      "wrrf_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.7,
+          "k0": 10
+        },
+        {
+          "fold": 1,
+          "alpha": 0.75,
+          "k0": 10
+        },
+        {
+          "fold": 2,
+          "alpha": 0.75,
+          "k0": 10
+        },
+        {
+          "fold": 3,
+          "alpha": 0.75,
+          "k0": 10
+        },
+        {
+          "fold": 4,
+          "alpha": 0.7,
+          "k0": 10
+        }
+      ],
+      "cc_tmm_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.8
+        },
+        {
+          "fold": 1,
+          "alpha": 0.85
+        },
+        {
+          "fold": 2,
+          "alpha": 0.85
+        },
+        {
+          "fold": 3,
+          "alpha": 0.8
+        },
+        {
+          "fold": 4,
+          "alpha": 0.8
+        }
+      ],
+      "cc_minmax_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.65
+        },
+        {
+          "fold": 1,
+          "alpha": 0.7
+        },
+        {
+          "fold": 2,
+          "alpha": 0.7
+        },
+        {
+          "fold": 3,
+          "alpha": 0.7
+        },
+        {
+          "fold": 4,
+          "alpha": 0.7
+        }
+      ],
+      "cc_zscore_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.7
+        },
+        {
+          "fold": 1,
+          "alpha": 0.8
+        },
+        {
+          "fold": 2,
+          "alpha": 0.75
+        },
+        {
+          "fold": 3,
+          "alpha": 0.75
+        },
+        {
+          "fold": 4,
+          "alpha": 0.7
+        }
+      ],
+      "amg_cc_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        }
+      ],
+      "amg_cc_bm25plus_bge_small": [
+        {
+          "fold": 0,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.271,
+          "gamma": 1.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.205,
+          "gamma": 1.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.205,
+          "gamma": 1.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.205,
+          "gamma": 1.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.156,
+          "gamma": 2.0
+        }
+      ],
+      "wrrf_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.7,
+          "k0": 10
+        },
+        {
+          "fold": 1,
+          "alpha": 0.8,
+          "k0": 10
+        },
+        {
+          "fold": 2,
+          "alpha": 0.7,
+          "k0": 10
+        },
+        {
+          "fold": 3,
+          "alpha": 0.7,
+          "k0": 10
+        },
+        {
+          "fold": 4,
+          "alpha": 0.7,
+          "k0": 10
+        }
+      ],
+      "cc_tmm_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.8
+        },
+        {
+          "fold": 1,
+          "alpha": 0.8
+        },
+        {
+          "fold": 2,
+          "alpha": 0.8
+        },
+        {
+          "fold": 3,
+          "alpha": 0.8
+        },
+        {
+          "fold": 4,
+          "alpha": 0.8
+        }
+      ],
+      "cc_minmax_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.65
+        },
+        {
+          "fold": 1,
+          "alpha": 0.65
+        },
+        {
+          "fold": 2,
+          "alpha": 0.65
+        },
+        {
+          "fold": 3,
+          "alpha": 0.65
+        },
+        {
+          "fold": 4,
+          "alpha": 0.7
+        }
+      ],
+      "cc_zscore_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.8
+        },
+        {
+          "fold": 1,
+          "alpha": 0.8
+        },
+        {
+          "fold": 2,
+          "alpha": 0.8
+        },
+        {
+          "fold": 3,
+          "alpha": 0.8
+        },
+        {
+          "fold": 4,
+          "alpha": 0.8
+        }
+      ],
+      "amg_cc_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 1.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.284,
+          "gamma": 2.0
+        }
+      ],
+      "amg_cc_bm25plus_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.156,
+          "gamma": 2.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.156,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.156,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.156,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.156,
+          "gamma": 2.0
+        }
+      ]
+    },
+    "full_with_decoys": {
+      "wrrf_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 1,
+          "alpha": 0.7,
+          "k0": 10
+        },
+        {
+          "fold": 2,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 3,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 4,
+          "alpha": 0.6,
+          "k0": 10
+        }
+      ],
+      "cc_tmm_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.8
+        },
+        {
+          "fold": 1,
+          "alpha": 0.8
+        },
+        {
+          "fold": 2,
+          "alpha": 0.8
+        },
+        {
+          "fold": 3,
+          "alpha": 0.8
+        },
+        {
+          "fold": 4,
+          "alpha": 0.8
+        }
+      ],
+      "cc_minmax_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.6
+        },
+        {
+          "fold": 1,
+          "alpha": 0.6
+        },
+        {
+          "fold": 2,
+          "alpha": 0.6
+        },
+        {
+          "fold": 3,
+          "alpha": 0.6
+        },
+        {
+          "fold": 4,
+          "alpha": 0.6
+        }
+      ],
+      "cc_zscore_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha": 0.75
+        },
+        {
+          "fold": 1,
+          "alpha": 0.75
+        },
+        {
+          "fold": 2,
+          "alpha": 0.75
+        },
+        {
+          "fold": 3,
+          "alpha": 0.7
+        },
+        {
+          "fold": 4,
+          "alpha": 0.65
+        }
+      ],
+      "amg_cc_bm25_bge_small": [
+        {
+          "fold": 0,
+          "alpha_min": 0.4,
+          "alpha_max": 0.75,
+          "tau": 0.336,
+          "gamma": 2.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.247,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.247,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.247,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.185,
+          "gamma": 2.0
+        }
+      ],
+      "amg_cc_bm25plus_bge_small": [
+        {
+          "fold": 0,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        }
+      ],
+      "wrrf_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 1,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 2,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 3,
+          "alpha": 0.6,
+          "k0": 10
+        },
+        {
+          "fold": 4,
+          "alpha": 0.6,
+          "k0": 10
+        }
+      ],
+      "cc_tmm_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.8
+        },
+        {
+          "fold": 1,
+          "alpha": 0.85
+        },
+        {
+          "fold": 2,
+          "alpha": 0.85
+        },
+        {
+          "fold": 3,
+          "alpha": 0.75
+        },
+        {
+          "fold": 4,
+          "alpha": 0.8
+        }
+      ],
+      "cc_minmax_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.6
+        },
+        {
+          "fold": 1,
+          "alpha": 0.6
+        },
+        {
+          "fold": 2,
+          "alpha": 0.6
+        },
+        {
+          "fold": 3,
+          "alpha": 0.6
+        },
+        {
+          "fold": 4,
+          "alpha": 0.6
+        }
+      ],
+      "cc_zscore_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha": 0.7
+        },
+        {
+          "fold": 1,
+          "alpha": 0.75
+        },
+        {
+          "fold": 2,
+          "alpha": 0.75
+        },
+        {
+          "fold": 3,
+          "alpha": 0.65
+        },
+        {
+          "fold": 4,
+          "alpha": 0.75
+        }
+      ],
+      "amg_cc_bm25_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.185,
+          "gamma": 2.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.185,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.185,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.185,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.3,
+          "alpha_max": 0.85,
+          "tau": 0.185,
+          "gamma": 2.0
+        }
+      ],
+      "amg_cc_bm25plus_gte_modernbert": [
+        {
+          "fold": 0,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 1,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 2,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 3,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        },
+        {
+          "fold": 4,
+          "alpha_min": 0.4,
+          "alpha_max": 0.85,
+          "tau": 0.109,
+          "gamma": 2.0
+        }
+      ]
+    }
+  }
+}
